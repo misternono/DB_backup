@@ -1,0 +1,37 @@
+# MySQL Database Backup Configuration
+
+# Database connection settings
+database:
+  host: host.docker.internal
+  port: 3306
+  name: clinicdb
+  user: root
+  password: your_password
+
+# Backup settings
+backup:
+  # Directory where encrypted backups will be stored
+  directory: ./backups
+  
+  # How often to run backups (in hours)
+  interval_hours: 24
+  
+  # Number of backups to retain (older backups will be deleted)
+  retention_count: 7
+
+# GPG encryption settings
+gpg:
+  # GPG recipient key ID or fingerprint
+  # Use 'gpg --list-keys' to find your key ID
+  recipient: 4765D0B24A521842
+  
+  # Trust the key without confirmation (useful for automation)
+  always_trust: true
+
+# Logging configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  
+  # Log file path
+  file: ./logs/backup.log

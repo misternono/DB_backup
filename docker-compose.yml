@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mysql-backup:
+    build: .
+    container_name: mysql-backup
+    restart: unless-stopped
+    volumes:
+      # Mount configuration file
+      - ./config.yaml:/app/config.yaml:ro
+      # Mount backup directory
+      - ./backups:/app/backups
+      # Mount logs directory
+      - ./logs:/app/logs
+      # Mount GPG home directory (optional, for existing keys)
+      # - ~/.gnupg:/root/.gnupg:ro
+    environment:
+      # Optional: Override config with environment variables
+      DB_HOST: host.docker.internal
+      DB_PORT: 3306
+      DB_NAME: clinicdb
+      DB_USER: root
+      DB_PASSWORD: your_password
+      TZ: Europe/Amsterdam
+    # If backing up a database in another container, add network
+    # networks:
+    #   - db-network
+
+# Uncomment if you need a custom network
+# networks:
+#   db-network:
+#     external: true
